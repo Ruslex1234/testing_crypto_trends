@@ -375,6 +375,7 @@ def vol_target(md, memo):  # noqa: C901
 from crt_live import crt_btc, LIVE_CFG  # noqa: E402
 from ml_live import ml_predictor  # noqa: E402
 from quick_live import quick_trader  # noqa: E402
+from orb_live import orb_ny  # noqa: E402
 
 STRATEGIES = [
     # id, name, function, short thesis, assets used
@@ -397,6 +398,9 @@ STRATEGIES = [
      "8 year lab best return: 52% CAGR, Sharpe 1.17, positive in all 9 parameter variants.", ["BTC"]),
     ("donchian", "Turtle breakout 20/10 (BTC+ETH)", donchian_turtle,
      "Classic breakout system: 37% CAGR, 47% max DD over 8 years.", ["BTC", "ETH"]),
+    ("orb_ny", "Day trader: NY opening range breakout (8 coins, long/short)", orb_ny,
+     "Watches every 5m candle. Trades the break of the 9:30-10:00 ET range, stop at the other side, flat by 16:00 ET. "
+     "Only day trading strategy of 11 still positive on unseen data (Day Trading Lab).", None),
     ("crt_btc", "CRT (Candle Range Theory) on BTC", crt_btc,
      "Sweep of a candle's range, rejection, then trade back through it. Resting orders.", ["BTC"]),
     ("ml_predictor", "AI predictor (8 coins, hourly)", ml_predictor,

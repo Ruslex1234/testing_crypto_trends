@@ -79,3 +79,17 @@ and will flip `docs/hourlab/live_config.json` to enabled only if an edge appears
   SMA50 trend $100 to $2,516 at 1x, **$8,922 at 2x**, $7,051 at 3x, $29 at 5x. Vol target $1,420 at 1x, **$4,594 at 3x**.
 * Caveat: daily data hides intraday wicks, so real liquidation risk is higher than shown.
 * Live arena now includes paper mirrors: Trend SMA50 2x, Vol target 3x, and a 10x BTC "lottery" for contrast.
+
+## Classic day trading strategies (Day Trading Lab, 5 minute candles, Dec 2024 to Nov 2026)
+
+11 strategies, long and short, stops on every trade, chosen on year 1, judged on year 2 (0.08% fees).
+Coins averaged -34% in year 1 and -49% in year 2.
+
+* **NY opening range breakout: the only survivor.** Year 1 +22.6%, year 2 +2.2% (+17.9% at 0.04% fees).
+  6 of 9 settings positive in year 2. Weak spots: BTC lost both years, 40%+ drawdowns per coin. It is
+  very sensitive to fees: worth it only at 0.08% round trip or less.
+* Everything else lost in year 2: volatility breakout -7.9%, intraday momentum -6.7%, RSI(2) -8.7%,
+  Asia range breakout -9.4%, Supertrend -13.7%, Donchian -17.2%, EMA cross -20.8%, Bollinger squeeze -32.2%,
+  MACD -36.0%, VWAP trend -74.8%.
+* Live: `orb_ny` paper account (Dec 2026 onward) replays every 5 minute candle, verified trade for trade
+  against the backtest (59 of 59 identical trades on 60 days of ETH).

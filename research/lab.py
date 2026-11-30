@@ -168,7 +168,7 @@ def metrics(curve, btc_by_t, btc_trend):
 
 def main(ids=None):
     import strategies
-    ids = ids or [s[0] for s in strategies.STRATEGIES if s[0] not in ("ml_predictor", "quick_trader")] + \
+    ids = ids or [s[0] for s in strategies.STRATEGIES if s[0] not in ("ml_predictor", "quick_trader", "orb_ny")] + \
         ["ema_cross_6h", "rsi_reversion", "bollinger", "grid_eth", "basket_trend", "btc_sma200", "btc_eth_5050"]
     t0 = time.time()
     with mp.Pool(min(len(ids), os.cpu_count() or 2)) as pool:
