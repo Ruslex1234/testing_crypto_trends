@@ -1,19 +1,19 @@
 # Hour Lab: betting for or against each coin over the next hour (auto-generated)
 
-Data: binance, 2024-12-08 to 2026-11-29, 138,552 coin-hours across 8 coins. Walk forward, retrained weekly on past data only. Runtime 139s.
+Data: binance, 2024-12-09 to 2026-11-29, 138,360 coin-hours across 8 coins. Walk forward, retrained weekly on past data only. Runtime 92s.
 
-Prediction quality (information coefficient, correlation of prediction with the next hour): **+0.0017**. Anything under +0.02 is too weak to pay fees.
+Prediction quality (information coefficient, correlation of prediction with the next hour): **+0.0038**. Anything under +0.02 is too weak to pay fees.
 
 ## Does a stronger signal mean a better bet? (gross, before fees)
 
 | Signal strength bucket | Bets | Hit rate | Avg move captured |
 |---|---|---|---|
-| 0.000-0.098 | 57,788 | 49.3% | -0.3 bp |
-| 0.098-0.210 | 34,673 | 49.3% | -0.3 bp |
-| 0.210-0.291 | 11,558 | 49.4% | +0.1 bp |
-| 0.291-0.375 | 5,779 | 50.6% | +0.3 bp |
-| 0.375-0.551 | 4,623 | 50.5% | +2.5 bp |
-| 0.551-1.114 | 1,156 | 51.4% | -1.7 bp |
+| 0.000-0.097 | 57,692 | 49.6% | -0.2 bp |
+| 0.097-0.208 | 34,615 | 49.4% | +0.1 bp |
+| 0.208-0.290 | 11,538 | 49.7% | +0.5 bp |
+| 0.290-0.371 | 5,769 | 49.7% | +0.9 bp |
+| 0.371-0.556 | 4,616 | 51.0% | +1.8 bp |
+| 0.556-1.045 | 1,154 | 45.8% | -6.9 bp |
 
 1 bp = 0.01%. Round trip fees are 4 to 20 bp, so a bucket needs a gross edge above that.
 
@@ -21,50 +21,50 @@ Prediction quality (information coefficient, correlation of prediction with the 
 
 | Fees | Take top | Stop | Bets/day | Win | Avg net | 1st half | 2nd half | $/day on $1,000 | Max DD $ |
 |---|---|---|---|---|---|---|---|---|---|
-| 0.04% (perp maker both sides) | 10% | no stop | 18.8 | 48% | -2.4 bp | -2.4 | -2.3 | $-0.55 | $433 |
-| 0.04% (perp maker both sides) | 10% | stop 2x hourly vol | 18.8 | 47% | -2.5 bp | -1.4 | -3.5 | $-0.59 | $431 |
-| 0.04% (perp maker both sides) | 10% | stop 3x hourly vol | 18.8 | 48% | -2.7 bp | -2.0 | -3.3 | $-0.63 | $456 |
-| 0.08% (maker in, taker out) | 10% | no stop | 18.8 | 45% | -6.4 bp | -6.4 | -6.3 | $-1.49 | $957 |
-| 0.08% (maker in, taker out) | 10% | stop 2x hourly vol | 18.8 | 44% | -6.5 bp | -5.4 | -7.5 | $-1.53 | $959 |
-| 0.08% (maker in, taker out) | 10% | stop 3x hourly vol | 18.8 | 45% | -6.7 bp | -6.0 | -7.3 | $-1.57 | $994 |
-| 0.12% (perp taker both sides) | 10% | no stop | 18.8 | 42% | -10.4 bp | -10.4 | -10.3 | $-2.43 | $1511 |
-| 0.12% (perp taker both sides) | 10% | stop 2x hourly vol | 18.8 | 41% | -10.5 bp | -9.4 | -11.5 | $-2.47 | $1513 |
-| 0.12% (perp taker both sides) | 10% | stop 3x hourly vol | 18.8 | 42% | -10.7 bp | -10.0 | -11.3 | $-2.51 | $1548 |
-| 0.20% (taker + slippage) | 10% | no stop | 18.8 | 36% | -18.4 bp | -18.4 | -18.3 | $-4.31 | $2623 |
-| 0.20% (taker + slippage) | 10% | stop 2x hourly vol | 18.8 | 35% | -18.5 bp | -17.4 | -19.5 | $-4.35 | $2624 |
-| 0.20% (taker + slippage) | 10% | stop 3x hourly vol | 18.8 | 36% | -18.7 bp | -18.0 | -19.3 | $-4.39 | $2660 |
+| 0.04% (perp maker both sides) | 20% | no stop | 37.2 | 47% | -3.2 bp | -4.8 | -1.8 | $-1.50 | $1062 |
+| 0.04% (perp maker both sides) | 5% | no stop | 9.4 | 47% | -3.3 bp | -4.4 | -2.3 | $-0.38 | $260 |
+| 0.04% (perp maker both sides) | 20% | stop 3x hourly vol | 37.2 | 46% | -3.4 bp | -4.4 | -2.4 | $-1.56 | $1072 |
+| 0.08% (maker in, taker out) | 20% | no stop | 37.2 | 43% | -7.2 bp | -8.8 | -5.8 | $-3.35 | $2021 |
+| 0.08% (maker in, taker out) | 5% | no stop | 9.4 | 44% | -7.3 bp | -8.4 | -6.3 | $-0.85 | $520 |
+| 0.08% (maker in, taker out) | 20% | stop 3x hourly vol | 37.2 | 43% | -7.4 bp | -8.4 | -6.4 | $-3.42 | $2059 |
+| 0.12% (perp taker both sides) | 20% | no stop | 37.2 | 40% | -11.2 bp | -12.8 | -9.8 | $-5.21 | $3137 |
+| 0.12% (perp taker both sides) | 5% | no stop | 9.4 | 41% | -11.3 bp | -12.4 | -10.3 | $-1.32 | $798 |
+| 0.12% (perp taker both sides) | 20% | stop 3x hourly vol | 37.2 | 40% | -11.4 bp | -12.4 | -10.4 | $-5.28 | $3174 |
+| 0.20% (taker + slippage) | 20% | no stop | 37.2 | 34% | -19.2 bp | -20.8 | -17.8 | $-8.93 | $5368 |
+| 0.20% (taker + slippage) | 5% | no stop | 9.4 | 37% | -19.3 bp | -20.4 | -18.3 | $-2.26 | $1360 |
+| 0.20% (taker + slippage) | 20% | stop 3x hourly vol | 37.2 | 34% | -19.4 bp | -20.4 | -18.4 | $-8.99 | $5406 |
 
 ## Simple rules (no machine learning), at 0.08% fees
 
 | Rule | Stop | Bets/day | Win | Avg net | 1st half | 2nd half | $/day on $1,000 |
 |---|---|---|---|---|---|---|---|
-| Funding contrarian (|funding|>0.03%) | stop 3x hourly vol | 0.8 | 48% | -0.8 bp | -5.5 | +9.9 | $-0.01 |
-| Follow strong last hour (|z|>2) | no stop | 12.3 | 43% | -3.3 bp | -0.7 | -5.8 | $-0.51 |
-| OI up + price up: follow | stop 2x hourly vol | 9.4 | 43% | -5.6 bp | -3.3 | -8.5 | $-0.67 |
-| Crowd contrarian (fade crowd long/short) | stop 2x hourly vol | 174.7 | 43% | -7.5 bp | -7.5 | -7.5 | $-16.40 |
-| Momentum: follow last hour | stop 2x hourly vol | 190.5 | 41% | -7.7 bp | -7.4 | -7.9 | $-18.23 |
-| Taker flow: follow aggressive side | stop 2x hourly vol | 60.2 | 40% | -7.7 bp | -7.6 | -7.8 | $-5.77 |
-| CRT 1h sweep (trade the reclaim) | stop 2x hourly vol | 72.2 | 43% | -7.9 bp | -8.5 | -7.4 | $-7.16 |
-| Taker flow: fade aggressive side | stop 3x hourly vol | 60.2 | 44% | -8.1 bp | -8.0 | -8.1 | $-6.08 |
-| Hour of day seasonality (past only) | stop 3x hourly vol | 65.6 | 43% | -8.2 bp | -7.3 | -9.6 | $-6.76 |
-| Reversal: fade last hour | no stop | 190.5 | 44% | -8.3 bp | -8.5 | -8.0 | $-19.72 |
-| BTC leads: alts follow BTC's last hour | stop 2x hourly vol | 19.4 | 43% | -8.4 bp | -7.5 | -9.2 | $-2.05 |
-| CRT 4h sweep (trade the reclaim) | no stop | 17.7 | 42% | -8.8 bp | -9.4 | -8.1 | $-1.94 |
-| Fade strong last hour (|z|>2) | stop 2x hourly vol | 12.3 | 45% | -12.3 bp | -14.3 | -10.3 | $-1.89 |
+| Funding contrarian (|funding|>0.03%) | stop 3x hourly vol | 0.8 | 48% | -0.6 bp | -5.8 | +10.5 | $-0.01 |
+| Follow strong last hour (|z|>2) | no stop | 12.3 | 43% | -3.2 bp | -0.7 | -5.6 | $-0.49 |
+| OI up + price up: follow | stop 2x hourly vol | 9.4 | 43% | -5.7 bp | -3.6 | -8.3 | $-0.67 |
+| Crowd contrarian (fade crowd long/short) | stop 2x hourly vol | 174.7 | 43% | -7.5 bp | -7.5 | -7.5 | $-16.33 |
+| Momentum: follow last hour | stop 2x hourly vol | 190.5 | 41% | -7.7 bp | -7.5 | -7.9 | $-18.28 |
+| Taker flow: follow aggressive side | stop 2x hourly vol | 60.3 | 40% | -7.7 bp | -7.6 | -7.8 | $-5.78 |
+| CRT 1h sweep (trade the reclaim) | stop 2x hourly vol | 72.2 | 43% | -8.0 bp | -8.6 | -7.5 | $-7.25 |
+| Taker flow: fade aggressive side | stop 3x hourly vol | 60.3 | 44% | -8.1 bp | -8.0 | -8.1 | $-6.09 |
+| Reversal: fade last hour | no stop | 190.5 | 44% | -8.3 bp | -8.5 | -8.0 | $-19.66 |
+| Hour of day seasonality (past only) | stop 3x hourly vol | 61.5 | 43% | -8.4 bp | -7.6 | -9.7 | $-6.46 |
+| BTC leads: alts follow BTC's last hour | stop 2x hourly vol | 19.3 | 43% | -8.5 bp | -7.5 | -9.2 | $-2.04 |
+| CRT 4h sweep (trade the reclaim) | no stop | 17.8 | 41% | -8.8 bp | -9.3 | -8.3 | $-1.95 |
+| Fade strong last hour (|z|>2) | stop 2x hourly vol | 12.3 | 45% | -12.4 bp | -14.4 | -10.5 | $-1.90 |
 
 ## Honest pick
 
-Chosen on the FIRST half only (fees 0.08%): take top 10% of signals, stop 2x hourly vol. Second half (unseen when choosing): **-7.5 bp per bet**, 18.8 bets/day, $-1.53/day on $1,000 over the whole period.
+Chosen on the FIRST half only (fees 0.08%): take top 1% of signals, no stop. Second half (unseen when choosing): **-13.6 bp per bet**, 1.9 bets/day, $-0.22/day on $1,000 over the whole period.
 
 | Coin | Bets | Win | Avg net | 2nd half |
 |---|---|---|---|---|
-| BTC | 1552 | 41% | -5.7 bp | -6.6 |
-| ETH | 1407 | 44% | -4.2 bp | -5.0 |
-| SOL | 1369 | 45% | -7.2 bp | -6.8 |
-| XRP | 1486 | 44% | -8.0 bp | -9.3 |
-| DOGE | 1380 | 43% | -9.3 bp | -9.0 |
-| ADA | 1354 | 48% | -3.1 bp | -4.7 |
-| AVAX | 1354 | 44% | -6.8 bp | -8.6 |
-| LINK | 1407 | 44% | -7.8 bp | -10.0 |
+| BTC | 177 | 39% | -9.7 bp | -11.4 |
+| ETH | 143 | 43% | -8.8 bp | -8.7 |
+| SOL | 140 | 44% | -9.7 bp | -11.8 |
+| XRP | 151 | 45% | -3.9 bp | -11.7 |
+| DOGE | 132 | 45% | -13.3 bp | -25.0 |
+| ADA | 125 | 50% | +1.9 bp | -3.8 |
+| AVAX | 140 | 40% | -19.2 bp | -23.5 |
+| LINK | 147 | 44% | -10.5 bp | -12.7 |
 
 **Live decision:** NO TRADE: no setting kept a positive edge after 0.08% fees on data it was not tuned on.
