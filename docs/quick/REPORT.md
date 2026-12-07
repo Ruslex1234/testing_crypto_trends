@@ -1,16 +1,16 @@
 # Quick 1-hour long/short trades: walk-forward results (auto-generated)
 
-2026-09-23 to 2026-12-06, 8 coins, decisions every hour. Stop 1.5x ATR(15m), take-profit 1.5x the stop, exit after 1h. Costs 0.12% round trip (perp-style). Retrained daily on past data only; margin chosen from earlier days only.
+2026-09-24 to 2026-12-07, 8 coins, decisions every hour. Stop 1.5x ATR(15m), take-profit 1.5x the stop, exit after 1h. Costs 0.12% round trip (perp-style). Retrained daily on past data only; margin chosen from earlier days only.
 
 | Approach | Trades | Win rate | Avg per trade | Net | Max DD | Long/Short | $100 @ 1% risk |
 |---|---|---|---|---|---|---|---|
-| **Train on last 14 days** | 34 (13.8/day) | 9% | -0.339R | -11.5R | 10.1R | 18L / 16S | $88.98 |
-| …first half | 15 (15.0/day) | 7% | -0.324R | -4.9R | 3.4R | 14L / 1S | $95.20 |
-| …second half | 19 (12.7/day) | 11% | -0.352R | -6.7R | 9.5R | 4L / 15S | $93.47 |
-| …no filter, top 3 every hour | 4200 (72.1/day) | 10% | -0.194R | -815.5R | 819.1R | 1853L / 2347S | $0.02 |
-| **Train on all history** | 15 (1.6/day) | 0% | -0.702R | -10.5R | 11.0R | 3L / 12S | $89.94 |
-| …first half | 6 (6.0/day) | 0% | -0.085R | -0.5R | 1.0R | 0L / 6S | $99.49 |
-| …second half | 9 (1.0/day) | 0% | -1.114R | -10.0R | 8.8R | 3L / 6S | $90.41 |
-| …no filter, top 3 every hour | 4200 (72.1/day) | 11% | -0.176R | -739.4R | 742.1R | 1996L / 2204S | $0.05 |
+| **Train on last 14 days** | 37 (15.1/day) | 11% | -0.317R | -11.7R | 10.9R | 20L / 17S | $88.79 |
+| …first half | 18 (18.0/day) | 6% | -0.231R | -4.2R | 3.4R | 14L / 4S | $95.87 |
+| …second half | 19 (13.4/day) | 16% | -0.400R | -7.6R | 10.9R | 6L / 13S | $92.61 |
+| …no filter, top 3 every hour | 4203 (72.1/day) | 10% | -0.194R | -816.7R | 817.8R | 1847L / 2356S | $0.02 |
+| **Train on all history** | 0 | – | – | – | – | – | – |
+| …first half | 0 | – | – | – | – | – | – |
+| …second half | 0 | – | – | – | – | – | – |
+| …no filter, top 3 every hour | 4203 (72.1/day) | 11% | -0.174R | -732.7R | 736.7R | 2036L / 2167S | $0.06 |
 
 Live: window = all_history, margin = None (NOT trading: no edge after costs)
