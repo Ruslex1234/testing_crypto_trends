@@ -1,6 +1,6 @@
 # AI predictor: walk-forward results (auto-generated)
 
-2024-11-21 to 2026-12-09, 8 coins, hourly. Model retrained monthly on past data only; threshold chosen from earlier months only. Costs 0.9% round trip. Trade = TP 8xATR / SL 4xATR / 24h.
+2024-11-21 to 2026-12-10, 8 coins, hourly. Model retrained monthly on past data only; threshold chosen from earlier months only. Costs 0.9% round trip. Trade = TP 8xATR / SL 4xATR / 24h.
 
 **Model quality (out of sample):** AUC 0.644 (0.5 = coin flip), Brier 0.0560, base win rate 5.8%, typical win probability needed to beat fees 41%.
 
@@ -10,13 +10,13 @@
 | …first half of the period | 19 | 5% | +0.267R | +5.1R | 3.4R | $110.27 |
 | …second half of the period | 21 | 0% | -0.542R | -11.4R | 10.1R | $79.22 |
 | AI, trade whenever p > 50% | 65 | 12% | -0.382R | -24.9R | 29.0R | $59.81 |
-| No AI: take every hour | 2037 | 5% | -0.339R | -690.4R | 693.4R | $0.00 |
+| No AI: take every hour | 2041 | 5% | -0.337R | -688.7R | 693.4R | $0.00 |
 
 **Calibration (does a predicted 40% win rate really win 40%?):**
 
 | Predicted | Samples | Avg predicted | Actual win rate | Avg net R |
 |---|---|---|---|---|
-| 0.0-0.1 | 94219 | 3.3% | 4.8% | -0.290 |
+| 0.0-0.1 | 94435 | 3.3% | 4.8% | -0.289 |
 | 0.1-0.2 | 12967 | 13.7% | 9.0% | -0.336 |
 | 0.2-0.3 | 3294 | 24.1% | 11.8% | -0.373 |
 | 0.3-0.4 | 1172 | 34.2% | 18.9% | -0.230 |
