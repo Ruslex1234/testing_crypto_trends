@@ -1,0 +1,168 @@
+<title>Month one verdict</title>
+<meta name="claude:search" content="Month end review of a crypto paper trading arena: 16 automated strategies that each started with 100 imaginary dollars, ranked against buy and hold Bitcoin during a 24% drop. It covers the forward tests of a candle range theory model and an opening range day trader with confidence intervals, how well stops and decisions worked, data gaps, and a plain recommendation for where a first real 100 dollars should go, with exchange fees and risk rules. Styled like an audit report with a bar chart at the top.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#262d34);--slate:light-dark(#eef1f4,#1a2027);--hi:#ffd84a;--hiink:#101418;--up:light-dark(#11804a,#4cd38b);--down:light-dark(#c2361f,#ff7a63);--bar:light-dark(#4a5866,#8a98a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:800;margin:0 0 10px}
+h3{font-size:17px;margin:18px 0 6px}
+p{margin:0 0 12px;max-width:70ch}.mute{color:var(--mute)}small,.small{font-size:13.5px}
+.lede{font-size:18px;max-width:68ch}
+.chart{display:grid;gap:7px;margin:8px 0 6px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.track{position:relative;height:22px;background:var(--slate);border-radius:3px}
+.zero{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.55}
+.btcl{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--down)}
+.fill{position:absolute;top:3px;bottom:3px;border-radius:2px;background:var(--bar)}
+.fill.bh{background:var(--down)}
+.val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.key i{display:inline-block;width:16px;height:0;border-top:2px dashed var(--down);vertical-align:middle;margin-right:6px}
+.slab{background:var(--hi);color:var(--hiink);padding:22px clamp(18px,3vw,32px);border-radius:4px;margin:22px 0 4px}
+.slab h2{margin-bottom:6px}.slab p{margin-bottom:8px;max-width:75ch}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.fig{border-top:3px solid var(--ink);padding-top:8px}.fig b{display:block;font-size:30px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}.fig span{font-size:13.5px;color:var(--mute)}
+.alt{background:var(--slate)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{font-weight:700;color:var(--mute);font-size:13.5px}
+.up{color:var(--up)}.down{color:var(--down)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(18px,3vw,40px)}
+ol,ul{padding-left:1.2em;margin:0 0 12px;max-width:72ch}li{margin-bottom:6px}
+.verdict{display:inline-block;font-weight:800;font-size:13.5px;padding:2px 8px;border-radius:3px;background:var(--ink);color:var(--bg)}
+.nav{display:flex;gap:18px;flex-wrap:nowrap;font-size:14px;padding-block:12px;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;font-weight:700;white-space:nowrap}
+html{scroll-padding-top:20px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4em;font-size:13px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band"><div class="wrap">
+<p class="mute small">Strategy Arena, month one review · Nov 19 to Dec 19, 2026 · paper money only</p>
+<h1>Bitcoin fell 24%. The accounts that stayed in cash won, and nothing earned your first real $100 yet.</h1>
+<p class="lede">Each bar is one $100 paper account's result over the month. The dashed line is what Bitcoin did over the same weeks.</p>
+<div class="chart" id="chart"></div>
+<div class="key"><span><i></i>Bitcoin over the same window (about −22% to −25%, depending on start date)</span><span>Grey bars: strategies · red bar: buy and hold BTC</span></div>
+
+<div class="slab">
+<h2>Recommendation: keep the $100 in cash for now, and let the trend rule decide when to buy.</h2>
+<p>Open a Kraken Pro or Coinbase Advanced account, deposit the $100, and leave it in dollars (or USDC). Buy BTC and ETH only when the <b>Volatility targeted trend</b> paper account buys, in the same proportions. Today it holds no crypto, because both coins are below their 30 day starting point. That rule has 8 years of evidence behind it, and this month it did exactly what it should: it sat out the whole drop.</p>
+<p>If you simply want to own Bitcoin for the long run, the honest alternative is a weekly DCA of about $25. It lost 10.6% this month versus 24.8% for buying all at once. Nothing else earned a place.</p>
+</div>
+</div></section>
+
+<nav class="band nav scroll" style="padding-block:12px"><a href="#rank">Ranking</a><a href="#crt">CRT test</a><a href="#orb">Day trader</a><a href="#scores">Scorecards</a><a href="#health">Data health</a><a href="#money">First $100</a><a href="#rules">Risk rules</a></nav>
+
+<section class="band" id="rank"><div class="wrap">
+<h2>Cash beat every trading idea in a falling month</h2>
+<div class="figs">
+<div class="fig"><b class="down">−24.8%</b><span>Buy and hold BTC ($100 → $75.22, worst dip 35.5%)</span></div>
+<div class="fig"><b>$0.00</b><span>Change in the 9 trend and AI accounts: all stayed in cash</span></div>
+<div class="fig"><b class="down">−10.6%</b><span>Daily DCA into BTC: drip buying cut the loss by more than half vs buying all at once</span></div>
+<div class="fig"><b class="down">$0.60</b><span>The 10x leverage lottery. On a real exchange it would have been liquidated</span></div>
+</div>
+<div class="scroll"><table class="stack" id="rt"><thead><tr><th>Account</th><th>Balance</th><th>Return</th><th>Worst dip</th><th>BTC same window</th><th>vs BTC</th><th>Trades</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" style="margin-top:10px">Return per unit of drawdown isn't shown because the leaders never had a drawdown: they never traded. That's the point of this month. A flat $100 isn't a skill result yet. The real test of the trend rules comes when the market turns up and they have to get back in.</p>
+</div></section>
+
+<section class="band alt" id="crt"><div class="wrap">
+<h2>CRT failed its forward test decisively <span class="verdict">STOP</span></h2>
+<p>The backtest promised +0.1R to +0.2R per trade (R = the amount risked on one trade). Live, across 13 markets and 3 models, it lost about 0.2R per trade. The 95% range excludes zero, so this isn't bad luck.</p>
+<div class="figs">
+<div class="fig"><b>2,496</b><span>CRT forward trades, Nov 20 to Dec 19</span></div>
+<div class="fig"><b class="down">−0.198R</b><span>average per trade, 95% range −0.253R to −0.143R</span></div>
+<div class="fig"><b>31%</b><span>win rate. A 2R target needs about 35% just to break even after costs</span></div>
+<div class="fig"><b class="down">−494R</b><span>total. At 1% risk per trade, that is a wiped out account</span></div>
+</div>
+<div class="cols">
+<div><h3>By model</h3><div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>Trades</th><th>Win</th><th>Avg R</th><th>95% range</th></tr></thead><tbody>
+<tr><td>30M aggressive, sweep stop, 2R (the validated one)</td><td>1,506</td><td>31%</td><td class="down">−0.203</td><td>−0.273 to −0.134</td></tr>
+<tr><td>30M aggressive, NY hours only, 2R</td><td>752</td><td>31%</td><td class="down">−0.199</td><td>−0.296 to −0.102</td></tr>
+<tr><td>30M limit at 50%, order block stop, 3R</td><td>238</td><td>27%</td><td class="down">−0.163</td><td>−0.378 to +0.052</td></tr>
+</tbody></table></div></div>
+<div><h3>By market (best and worst)</h3><div class="scroll"><table class="stack"><thead><tr><th>Market</th><th>Trades</th><th>Avg R</th><th>95% range</th></tr></thead><tbody>
+<tr><td>Gold</td><td>281</td><td class="down">−0.040</td><td>−0.209 to +0.130</td></tr>
+<tr><td>S&amp;P 500</td><td>268</td><td class="down">−0.074</td><td>−0.244 to +0.096</td></tr>
+<tr><td>Nasdaq (its home market)</td><td>283</td><td class="down">−0.090</td><td>−0.252 to +0.071</td></tr>
+<tr><td>Bitcoin</td><td>156</td><td class="down">−0.247</td><td>−0.465 to −0.030</td></tr>
+<tr><td>Solana</td><td>116</td><td class="down">−0.362</td><td>−0.611 to −0.114</td></tr>
+<tr><td>GBP/USD</td><td>119</td><td class="down">−0.571</td><td>−0.806 to −0.337</td></tr>
+</tbody></table></div></div>
+</div>
+<p class="small mute">Not one of 13 markets came out positive. The three models often take the same setup, so their trades overlap and the true ranges are somewhat wider than shown. The verdict doesn't change: the main model, alone, is 1,506 trades with its whole range below zero. It hasn't hit the −0.3R kill line, but it has ruled out the promised edge. Every week after the first was between −117R and −140R.</p>
+</div></section>
+
+<section class="band" id="orb"><div class="wrap">
+<h2>The opening range day trader also failed <span class="verdict">STOP</span></h2>
+<p>The Day Trading Lab expected about +0.04% per trade after fees. Live, it made 142 trades over 18 sessions and lost 0.61% per trade on average (95% range −0.83% to −0.38%). It won 28% of trades and lost on all 8 coins, both long (65 trades) and short (77). That's $100 → $89.64. The live code matched the backtest trade for trade on past data, so this is the strategy failing in a sliding market, not a bug.</p>
+<p class="mute small">Day trading result, two ways now: 11 classic strategies backtested, 10 failed on unseen data, and the survivor failed live.</p>
+</div></section>
+
+<section class="band alt" id="scores"><div class="wrap">
+<h2>Scorecards: stops worked, and no strategy can call the next hour</h2>
+<div class="cols">
+<div><h3>Stops: 5 of 5 were worth it</h3>
+<p>Five stop losses fired (3 on momentum rotation on Dec 4, 2 on the crash buyer). After every one, the price was lower 3 days later: by 2.3% to 6.7%. Four of the five were also lower a day later, by up to 12%. The stops sold before more damage, which is their job.</p></div>
+<div><h3>Hourly decisions: a coin flip</h3>
+<p>Each run, every account is scored on whether being in or out of the market was right 1 hour and 24 hours later. Hit rates ranged from 46% to 56% at 24 hours. The cash accounts scored 52% to 55% only because the market mostly fell. The day trader's 66% at 24 hours is the same effect, since it ended every day flat. Following any account, or betting the opposite, showed no edge.</p></div>
+<div><h3>Scenario log</h3>
+<p>The CRT account logged 76 sweeps of its watched range levels. Several deep sweeps below the range low were followed by +6% to +7% bounces a day later, but its 4 actual trades lost 4.8% overall. The crash buyer's third tier ($56.7k) filled on Nov 21 and bounced 4.6% the next day, then the slide continued and its stop fired on Dec 4.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="health"><div class="wrap">
+<h2>Data health: 30% of hours were missed, now fixed</h2>
+<p>The bot ran 508 times out of about 732 hours. There were no data errors; every run read Coinbase cleanly. The gap came from GitHub: on Dec 7 one run got stuck in "queued" and has stayed stuck. The bot's safety check ("is another run already waiting?") kept seeing it, so it stopped scheduling the next hour. Only the slow backup timer ran, every 6 to 21 hours, until Dec 17.</p>
+<p><b>Impact:</b> small for these results. Stops and the day trader replay every 1 or 5 minute candle since the last run (up to 25 hours back), so no stop or breakout was skipped, only decided later. The daily trend rules weren't affected.</p>
+<p><b>Fix (pushed today):</b> the check now ignores anything queued more than 2 hours ago, so a stuck run can't freeze the schedule again. GitHub refuses to cancel the stuck run itself; it no longer matters.</p>
+</div></section>
+
+<section class="band alt" id="money"><div class="wrap">
+<h2>Where the first real $100 goes</h2>
+<div class="cols">
+<div><h3>Do this</h3>
+<ol>
+<li><b>Exchange:</b> Kraken Pro (about 0.25% maker / 0.40% taker at the starting tier) or Coinbase Advanced (about 0.40% / 0.60%). Check the current fee page before you sign up; these change. Avoid the simple "Buy" buttons in the regular apps, which cost 1% to 2%.</li>
+<li><b>Orders:</b> limit orders only, so you pay the lower maker fee. At $100, each trade costs about 25 to 60 cents.</li>
+<li><b>Rule:</b> mirror the Volatility targeted trend paper account. When it buys, buy the same share of BTC and ETH. When it sells, sell. Today that means stay in cash.</li>
+<li><b>Alerts:</b> if the NTFY_TOPIC secret is set in the repo, every paper trade pings your phone, so you know when to act.</li>
+</ol></div>
+<div><h3>Don't do this</h3>
+<ul>
+<li>CRT, the opening range day trader, the hourly AI and the 1 hour long/short bets. All have failed on data they weren't tuned on.</li>
+<li>Leverage above 1x. The 10x account went from $100 to $0.60 in 23 days on a 22% Bitcoin drop.</li>
+<li>Crash buying and mean reversion. The crash buyer lost 21.7% this month, and mean reversion lost up to 99% in the 8 year lab.</li>
+<li>Expecting $20 a day from $100. The realistic math is still about $36,000 earning 20% a year. Leverage is not a shortcut; it wipes accounts out.</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+<h2>Risk rules before any real money</h2>
+<ol>
+<li><b>Spot only.</b> No margin, no futures, no leverage.</li>
+<li><b>Only money you can watch drop 50%</b> without selling. The trend rule's worst historical drop was 46%.</li>
+<li><b>Follow the rule, not the news.</b> Trade only when the paper account trades, the same day.</li>
+<li><b>Kill switch:</b> stop if your real account trails the paper account by more than 10 points, or if the paper account trails its 8 year backtest by more than 15 points over 90 days.</li>
+<li><b>Add money only after 3 months</b> of the real account tracking the paper one.</li>
+<li><b>Security:</b> 2FA on, and nothing left on the exchange you don't need. If you automate later, use API keys that can trade but never withdraw.</li>
+</ol>
+<p class="mute small">Next check: the trend accounts are the only ones still being judged. They'll be scored the first time they buy into an uptrend. The CRT tracker and the opening range day trader are recommended for retirement.</p>
+</div></section>
+
+<script>{
+const A=[["Trend TPI (BTC)",0,-25.0,0],["Box breakout",0,-25.0,0],["AI predictor",0,-21.4,0],["Quick 1h long/short",0,-21.4,0],["Volatility trend",0,-21.7,0],["BTC above 50d SMA",0,-21.7,0],["Turtle breakout",0,-21.7,0],["Trend SMA50 2x",0,-21.8,0],["Vol target 3x",0,-21.8,0],["CRT on BTC",-4.8,-23.8,4.8,4],["NY opening range",-10.4,-20.6,12.2,284],["Daily DCA BTC",-10.6,-24.9,19.3,45],["Momentum rotation",-11.8,-24.4,15.7,14],["Crash buyer",-21.7,-24.9,25.0,5],["Buy & hold BTC",-24.8,-24.4,35.5,1,1],["BTC 10x lottery",-99.4,-21.8,99.8,0]];
+const bal={"Trend TPI (BTC)":100,"Box breakout":100,"AI predictor":100,"Quick 1h long/short":100,"Volatility trend":100,"BTC above 50d SMA":100,"Turtle breakout":100,"Trend SMA50 2x":100,"Vol target 3x":100,"CRT on BTC":95.15,"NY opening range":89.64,"Daily DCA BTC":89.44,"Momentum rotation":88.23,"Crash buyer":78.29,"Buy & hold BTC":75.22,"BTC 10x lottery":0.60};
+const lo=-30,hi=5,pos=v=>(Math.max(lo,Math.min(hi,v))-lo)/(hi-lo)*100,z=pos(0);
+const f=v=>(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(1)+"%";
+document.getElementById("chart").innerHTML=A.map(([n,r,b,,,bh])=>{const a=pos(r),w=Math.abs(a-z);return `<div class="row"><span>${n}</span><div class="track"><span class="btcl" style="left:${pos(b)}%"></span><span class="fill${bh?" bh":""}" style="left:${Math.min(a,z)}%;width:${Math.max(w,.6)}%"></span><span class="zero" style="left:${z}%"></span></div><span class="val ${r<0?"down":""}">${r===0?"0.0%":f(r)}${r<lo?"*":""}</span></div>`}).join("")+`<p class="small mute">* bar cut off at −30%; the 10x account lost 99.4%.</p>`;
+document.querySelector("#rt tbody").innerHTML=A.map(([n,r,b,d,t=0])=>`<tr><td>${n}</td><td>$${bal[n].toFixed(2)}</td><td class="${r<0?"down":""}">${r===0?"0.0%":f(r)}</td><td>${d.toFixed(1)}%</td><td class="down">${f(b)}</td><td class="${r-b>0?"up":"down"}">${f(r-b)}</td><td>${t}</td></tr>`).join("");
+}</script>
