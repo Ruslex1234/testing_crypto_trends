@@ -52,6 +52,6 @@ jobs:
           echo "sleeping $(( next - now ))s until $(date -u -d @$next +%H:%M) UTC"
           sleep $(( next - now ))
           pending=$(gh run list -R "$GITHUB_REPOSITORY" --workflow trade.yml --limit 20 \
-            --json databaseId,status -q "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and (.status==\"queued\" or .status==\"in_progress\" or .status==\"waiting\" or .status==\"pending\" or .status==\"requested\"))] | length")
+            --json databaseId,status,createdAt -q "[.[] | select(.databaseId != ${GITHUB_RUN_ID} and ((.createdAt | fromdateiso8601) > (now - 7200)) and (.status==\"queued\" or .status==\"in_progress\" or .status==\"waiting\" or .status==\"pending\" or .status==\"requested\"))] | length")
           if [ "${pending:-0}" -gt 0 ]; then echo "another run already queued; not chaining"; exit 0; fi
           gh workflow run trade.yml -R "$GITHUB_REPOSITORY" --ref "${GITHUB_REF_NAME}"
