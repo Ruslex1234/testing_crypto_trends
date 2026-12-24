@@ -1,6 +1,6 @@
 {
- "window_days": 14,
- "window": "last_14_days",
+ "window_days": null,
+ "window": "all_history",
  "margin": null,
- "generated": 1798010752
+ "generated": 1798097579
 }
