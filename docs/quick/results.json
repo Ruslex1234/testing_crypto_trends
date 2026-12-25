@@ -1,13 +1,13 @@
 {
- "generated": 1798097579,
+ "generated": 1798184822,
  "span": [
-  1791710100,
-  1798096500
+  1791796500,
+  1798182900
  ],
  "decisions": 14111,
  "base_rates": {
-  "long_tp": 0.0981503791368436,
-  "short_tp": 0.11841825526185246
+  "long_tp": 0.09673304514208773,
+  "short_tp": 0.1179930550634257
  },
  "params": {
   "bar_min": 15,
@@ -19,63 +19,33 @@
  },
  "last_14_days": {
   "strategy": {
-   "n": 16,
-   "win_rate": 0.1875,
-   "exp_r": -0.42337870742154426,
-   "net_r": -6.774059318744708,
-   "max_dd_r": 6.775359371506564,
-   "per_day": 16.0,
-   "longs": 9,
-   "shorts": 7,
-   "long_exp": -0.3511059628647575,
-   "short_exp": -0.5163008075659844,
-   "account_100_at_1pct": 93.38
+   "n": 0
   },
   "first_half": {
-   "n": 7,
-   "win_rate": 0.0,
-   "exp_r": -0.7280708653455096,
-   "net_r": -5.096496057418567,
-   "max_dd_r": 5.097796110180423,
-   "per_day": 7.0,
-   "longs": 2,
-   "shorts": 5,
-   "long_exp": -1.254849112772535,
-   "short_exp": -0.5173595663746994,
-   "account_100_at_1pct": 95.0
+   "n": 0
   },
   "second_half": {
-   "n": 9,
-   "win_rate": 0.3333333333333333,
-   "exp_r": -0.18639591792512678,
-   "net_r": -1.677563261326141,
-   "max_dd_r": 5.160303166349386,
-   "per_day": 9.0,
-   "longs": 7,
-   "shorts": 2,
-   "long_exp": -0.09289363431967816,
-   "short_exp": -0.513653910544197,
-   "account_100_at_1pct": 98.29
+   "n": 0
   },
   "no_filter_top3_every_hour": {
    "n": 4164,
-   "win_rate": 0.11023054755043228,
-   "exp_r": -0.1701327656790241,
-   "net_r": -708.4328362874563,
-   "max_dd_r": 714.6866290999515,
+   "win_rate": 0.10854947166186359,
+   "exp_r": -0.17298246239035303,
+   "net_r": -720.2989733934301,
+   "max_dd_r": 723.0140278833172,
    "per_day": 71.48497854077253,
-   "longs": 1721,
-   "shorts": 2443,
-   "long_exp": -0.2052384954181699,
-   "short_exp": -0.14540212266589683,
-   "account_100_at_1pct": 0.07
+   "longs": 1722,
+   "shorts": 2442,
+   "long_exp": -0.20894437570597385,
+   "short_exp": -0.14762357019973102,
+   "account_100_at_1pct": 0.06
   },
   "daily_margins": [
    null,
    null,
    null,
    null,
-   0.0,
+   null,
    null,
    null,
    null,
@@ -145,16 +115,16 @@
   },
   "no_filter_top3_every_hour": {
    "n": 4164,
-   "win_rate": 0.10734870317002881,
-   "exp_r": -0.16241072842535276,
-   "net_r": -676.2782731631689,
-   "max_dd_r": 679.7781886381792,
+   "win_rate": 0.10975024015369837,
+   "exp_r": -0.1501017374056685,
+   "net_r": -625.0236345572036,
+   "max_dd_r": 626.6726519428894,
    "per_day": 71.48497854077253,
-   "longs": 1650,
-   "shorts": 2514,
-   "long_exp": -0.19649294056019181,
-   "short_exp": -0.14004173478076867,
-   "account_100_at_1pct": 0.1
+   "longs": 1715,
+   "shorts": 2449,
+   "long_exp": -0.17125436286542006,
+   "short_exp": -0.13528885350878245,
+   "account_100_at_1pct": 0.17
   },
   "daily_margins": [
    null,
@@ -220,9 +190,9 @@
   "final_margin": null
  },
  "live": {
-  "window_days": null,
-  "window": "all_history",
+  "window_days": 14,
+  "window": "last_14_days",
   "margin": null,
-  "generated": 1798097579
+  "generated": 1798184822
  }
 }
