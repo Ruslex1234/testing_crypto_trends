@@ -268,8 +268,8 @@ def main():
     st0 = load_state()
     prev_run = st0.get("last_run") or 0
     state = step(st0, md, int(time.time()), errors, sources)
-    import crt_forward
-    crt_forward.update(state, int(time.time()))
+    # CRT forward test retired 2026-12-27 after failing live (2,496 trades, -0.20R/trade); results kept frozen
+    state.setdefault("crt_forward", {})["retired"] = state.get("crt_forward", {}).get("retired") or "2026-12-27"
     save_state(state)
     try:
         import notify
